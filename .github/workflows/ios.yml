@@ -21,7 +21,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Select Xcode
         run: sudo xcode-select --switch /Applications/Xcode_26.2.app/Contents/Developer
       - name: Record toolchain
@@ -41,7 +41,7 @@ jobs:
         run: python3 scripts/ios-simulator.py 2>&1 | tee build-ios-simulator/artifacts/simulator.log
       - name: Upload screenshot and logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-simulator-${{ github.run_number }}
           path: build-ios-simulator/artifacts/
