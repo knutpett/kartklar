@@ -1,5 +1,8 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+default:
+    @just --list
+
 bootstrap:
     bash scripts/bootstrap.sh
 
