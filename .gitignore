@@ -1,0 +1,9 @@
+/build*/
+/external/
+/private/
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
+*.xcarchive
+imgui.ini
