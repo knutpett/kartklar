@@ -20,6 +20,7 @@ set(imgui_sources
     ${IMSHELL_IMGUI_DIR}/imgui_widgets.cpp)
 if(IOS)
     add_executable(pocket_tasks MACOSX_BUNDLE src/ios_main.mm src/coordinate_ui.cpp ${imgui_sources})
+    target_link_libraries(pocket_tasks PRIVATE "-framework CoreGraphics")
     set(APP_BUNDLE_ID "dev.example.pockettasks" CACHE STRING "Registered Apple bundle ID")
     set(APP_BUILD_NUMBER "1" CACHE STRING "iOS build number")
     set_target_properties(pocket_tasks PROPERTIES
