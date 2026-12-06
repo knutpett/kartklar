@@ -1,0 +1,66 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "linux-debug",
+      "displayName": "Kartklar Linux Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "/usr/bin/gcc",
+        "CMAKE_CXX_COMPILER": "/usr/bin/g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "BUILD_TESTING": true
+      },
+      "vendor": {
+        "qt.io/QtCreator/1.0": {
+          "AutorunCMake": true,
+          "PackageManagerAutoSetup": false,
+          "debugger": {
+            "DisplayName": "System GDB",
+            "Binary": "/usr/bin/gdb",
+            "EngineType": 1
+          },
+          "runSettings": [
+            {
+              "target": "pocket_tasks",
+              "displayName": "Kartklar mobil",
+              "arguments": "--mobile",
+              "workingDirectory": "${sourceDir}",
+              "useTerminal": false,
+              "active": true
+            },
+            {
+              "target": "pocket_tasks",
+              "displayName": "Kartklar desktop",
+              "workingDirectory": "${sourceDir}",
+              "useTerminal": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux-debug",
+      "jobs": 2
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux-debug",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    }
+  ]
+}

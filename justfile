@@ -7,10 +7,13 @@ bootstrap:
     bash scripts/bootstrap.sh
 
 configure:
-    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+    cmake --preset linux-debug
 
 build: configure
-    cmake --build build --parallel 2
+    cmake --build --preset linux-debug
+
+ide: configure
+    /home/knutpett/src/qtcreator/build/qtc21/qtcreator/bin/qtcreator -client "{{justfile_directory()}}/CMakeLists.txt"
 
 run: build
     ./build/pocket_tasks
@@ -19,7 +22,7 @@ mobile: build
     ./build/pocket_tasks --mobile
 
 test: build
-    ctest --test-dir build --output-on-failure
+    ctest --preset linux-debug
 
 check: test
     ./build/pocket_tasks --mobile --smoke

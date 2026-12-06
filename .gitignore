@@ -7,3 +7,9 @@
 *.ipa
 *.xcarchive
 imgui.ini
+
+# Local Qt Creator and CMake preferences
+CMakeLists.txt.user*
+CMakePresets.json.user*
+CMakeUserPresets.json
+/.qtcreator/

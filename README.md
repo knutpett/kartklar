@@ -14,8 +14,24 @@ just test
 `just run` åpner et større vindu. `just mobile` bruker 393 × 852 logiske piksler;
 det emulerer ikke UIKit, touch eller skjermtastatur. `just check` kjører også en kort
 GUI-røyktest og trenger tilgang til et grafisk skrivebord.
-Åpne CMakeLists.txt i Qt Creator, velg systemets CMake/Ninja og Debug-konfigurasjon.
-Kjør `pocket_tasks` med `--mobile` som argument. Binærnavnet er foreløpig fra første oppsett.
+`just ide` åpner prosjektet i `/home/knutpett/src/qtcreator/build/qtc21/qtcreator/bin/qtcreator`.
+`CMakePresets.json` definerer `linux-debug`: systemets GCC/GDB, Ninja, Debug,
+tester og `compile_commands.json`. `just` og Qt Creator bruker samme `build/`.
+Qt Creator 21 importerer presetet og får kjøreoppsettene **Kartklar mobil**
+(`--mobile`, aktivt som standard) og **Kartklar desktop**. Bygg med Ctrl+B,
+kjør med Ctrl+R og debug med F5. Unngå samtidige bygg fra IDE og terminal.
+Hvis Qt Creator viser prosjektoppsett første gang, bruk **Kartklar Linux Debug**;
+alle verdiene kommer fra presetet. Eksisterende IDE-innstillinger kan oppdateres
+med **Build > Reload CMake Presets**. Lokale `.user`-filer lagres ikke i Git.
+Binærnavnet `pocket_tasks` er foreløpig fra første oppsett.
+
+De samme operasjonene uten `just`:
+
+```sh
+cmake --preset linux-debug
+cmake --build --preset linux-debug
+ctest --preset linux-debug
+```
 
 ## Eksempel
 
