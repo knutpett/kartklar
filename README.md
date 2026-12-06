@@ -123,3 +123,6 @@ Bygget bruker imshells eksisterende fontinnbygging; ingen fontnedlasting.
 `Lato-OFL.txt` kopieres ved siden av Linux-binæren og inn i iOS-appbunten.
 Ta med denne filen når Linux-binæren distribueres. Fontlisensen erstatter ikke
 prosjektets MIT-lisens.
+
+Se [mulighetsvurderingen for kartflyten](docs/phase-2.md) før videre integrasjon
+med Hvor er eller NaVida.
