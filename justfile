@@ -24,7 +24,11 @@ mobile: build
 test: build
     ctest --preset linux-debug
 
-check: test
+selection-check: configure
+    cmake --build --preset linux-debug --target text_selection_check
+    ./build/text_selection_check
+
+check: test selection-check
     ./build/pocket_tasks --mobile --smoke
 
 ios-build:

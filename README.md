@@ -24,7 +24,7 @@ just mobile
 | `just` | Vis kommandoene |
 | `just build` | Bygg Debug |
 | `just run` / `just mobile` | Kjør stort vindu / 393 × 852 |
-| `just test` / `just check` | Enhetstester / også GUI-røyktest |
+| `just test` / `just check` | Enhetstester / også native tekstmarkering og GUI-røyktest |
 | `just ide` | Åpne prosjektet i Qt Creator |
 | `just ios-build` | Start usignert iOS-simulatorbygg i GitHub Actions |
 | `just ios-status` / `just ios-logs RUN_ID` | Vis CI-status / logger |
@@ -41,7 +41,9 @@ debug med F5. Mobilvisning er standard kjøreoppsett. Ved eldre prosjektoppsett:
 Inn: desimalgrader med himmelretninger eller fortegn og desimalpunktum.
 Ut: desimalgrader, grader/desimalminutter og grader/minutter/sekunder.
 Forutsetter WGS84; ingen UTM- eller datumtransformasjon. Ingen nettverk eller
-lagring av posisjoner. Kopiering bruker systemets utklippstavle.
+lagring av posisjoner. Kopiering bruker systemets utklippstavle. Vist tekst bruker markerbare GTK-/UIKit-kontroller;
+kopierknappene er fortsatt snarveier. `just selection-check` tester delmarkering
+og standard kopiering på Linux (krever skrivebordsøkt).
 
 ## Status
 

@@ -2,6 +2,28 @@
 #include <imshell/ios.h>
 #include <cstdlib>
 
+namespace {
+UITextView* findCoordinateText(UIView* view) {
+    if ([view isKindOfClass:UITextView.class] &&
+        [((UITextView*)view).text isEqualToString:@"59.54806, 9.81357"])
+        return (UITextView*)view;
+    for (UIView* child in view.subviews)
+        if (UITextView* text = findCoordinateText(child))
+            return text;
+    return nil;
+}
+
+bool verifyNativeSelection(UIView* root) {
+    UITextView* text = findCoordinateText(root);
+    if (!text || !text.selectable || text.editable) return false;
+    text.selectedRange = NSMakeRange(0, 8);
+    [text copy:nil];
+    const bool copied = [UIPasteboard.generalPasteboard.string isEqualToString:@"59.54806"];
+    text.selectedRange = NSMakeRange(0, 0);
+    return copied;
+}
+}
+
 @interface PocketController : ImShellViewController
 @end
 @implementation PocketController {
@@ -21,6 +43,10 @@
     [super drawInMTKView:view];
     if (!reportedFrame_ && ImGui::GetFrameCount() >= 3 &&
         [NSProcessInfo.processInfo.arguments containsObject:@"--smoke"]) {
+        if (!verifyNativeSelection(self.view.window)) {
+            NSLog(@"Native selection and copy check FAILED");
+            std::abort();
+        }
         NSString* documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
         NSString* marker = [documents stringByAppendingPathComponent:@"simulator-ready"];
         NSError* error = nil;

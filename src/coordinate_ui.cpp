@@ -1,5 +1,6 @@
 #include "coordinate_ui.hpp"
 #include "coordinates.hpp"
+#include "selectable_text.hpp"
 #include <imshell/button.hpp>
 #include <imshell/embedded.hpp>
 #include <imshell/fonts.hpp>
@@ -27,9 +28,8 @@ void CoordinateUi::setup() {
 }
 
 void CoordinateUi::navigation() {
-    ImGui::PushFont(nullptr, titleSize);
-    ImGui::TextUnformatted(showInformation_ ? "Om Kartklar" : "Kartklar");
-    ImGui::PopFont();
+    selectableText("title", showInformation_ ? "Om Kartklar" : "Kartklar", titleSize,
+                   ImGui::GetContentRegionAvail().x - copyWidth - ImGui::GetStyle().ItemSpacing.x);
     ImGui::SameLine(ImGui::GetWindowContentRegionMax().x - copyWidth);
     if (imshell::Button(showInformation_ ? "Tilbake" : "Om", imshell::ButtonVariant::Ghost,
                         ImVec2(copyWidth, controlHeight)))
@@ -39,44 +39,46 @@ void CoordinateUi::navigation() {
 
 void CoordinateUi::result(const char* label, const std::string& value) {
     ImGui::PushID(label);
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextColored(imshell::CurrentTheme().mutedForeground, "%s", label);
+    ImGui::PushStyleColor(ImGuiCol_Text, imshell::CurrentTheme().mutedForeground);
+    selectableText("label", label, textSize,
+                   ImGui::GetContentRegionAvail().x - copyWidth - ImGui::GetStyle().ItemSpacing.x);
+    ImGui::PopStyleColor();
     ImGui::SameLine(ImGui::GetWindowContentRegionMax().x - copyWidth);
     if (imshell::Button(copied_ == label ? "Kopiert" : "Kopier", imshell::ButtonVariant::Outline,
                         ImVec2(copyWidth, controlHeight))) {
         ImGui::SetClipboardText(value.c_str());
         copied_ = label;
     }
-    ImGui::TextWrapped("%s", value.c_str());
+    selectableText("value", value);
     ImGui::Spacing();
     ImGui::Separator();
     ImGui::PopID();
 }
 
 void CoordinateUi::converter() {
-    ImGui::TextUnformatted("Posisjon fra Hvor er");
-    ImGui::TextWrapped("Lim inn koordinatene. Velg deretter formatet du vil kopiere til kartappen.");
+    selectableText("input-label", "Posisjon fra Hvor er");
+    selectableText("instructions", "Lim inn koordinatene. Velg deretter formatet du vil kopiere til kartappen.");
     ImGui::SetNextItemWidth(-1);
     if (ImGui::InputTextMultiline("##position", input_, sizeof input_, ImVec2(-1, 76)))
         copied_.clear();
     const auto position = parseCoordinates(input_);
     if (!position) {
-        ImGui::TextWrapped("Ugyldig posisjon. Eksempel: 59,54806° N, 9,81357° Ø. Breddegrad må være innenfor ±90 og lengdegrad innenfor ±180.");
+        selectableText("error", "Ugyldig posisjon. Eksempel: 59,54806° N, 9,81357° Ø. Breddegrad må være innenfor ±90 og lengdegrad innenfor ±180.");
         return;
     }
     ImGui::Spacing();
     result("Desimalgrader", decimalDegrees(*position));
     result("Grader og minutter", degreesMinutes(*position));
     result("Grader, minutter, sekunder", degreesMinutesSeconds(*position));
-    ImGui::TextWrapped("Breddegrad først. Øst skrives E.");
+    selectableText("order", "Breddegrad først. Øst skrives E.");
 }
 
 void CoordinateUi::information() {
-    ImGui::TextWrapped("Konverter en posisjon fra Hvor er til tekst du kan kopiere til en kart-app.");
+    selectableText("about", "Konverter en posisjon fra Hvor er til tekst du kan kopiere til en kart-app.");
     ImGui::Spacing();
-    ImGui::TextWrapped("Ingen posisjoner sendes over nettet eller lagres av appen. Kopier-knappen legger resultatet på systemets utklippstavle.");
+    selectableText("privacy", "Ingen posisjoner sendes over nettet eller lagres av appen. Kopier-knappen legger resultatet på systemets utklippstavle.");
     ImGui::Spacing();
-    ImGui::TextWrapped("Appen endrer skrivemåte, ikke koordinatsystem. Den forutsetter geografiske WGS84-koordinater. UTM, kartintegrasjon og direkte deling kommer eventuelt senere.");
+    selectableText("datum", "Appen endrer skrivemåte, ikke koordinatsystem. Den forutsetter geografiske WGS84-koordinater. UTM, kartintegrasjon og direkte deling kommer eventuelt senere.");
 }
 
 void CoordinateUi::frame() {
