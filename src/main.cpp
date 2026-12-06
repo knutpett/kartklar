@@ -1,5 +1,7 @@
 #include "coordinate_ui.hpp"
+#include <chrono>
 #include <cstdio>
+#include <thread>
 #include <string_view>
 
 int main(int argc, char** argv) {
@@ -20,8 +22,18 @@ int main(int argc, char** argv) {
     imshell::App app;
     if (!app.create(config, ui)) return 1;
     if (smoke) {
-        for (int i = 0; i < 5 && app.pollEvents(); ++i) app.renderFrame();
-        std::puts("smoke: rendered frames");
+        imshell::ShowWindow();
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+        while (ImGui::GetFrameCount() < 5 && app.pollEvents() &&
+               std::chrono::steady_clock::now() < deadline) {
+            app.renderFrame();
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        if (ImGui::GetFrameCount() < 5) {
+            std::fputs("smoke: failed to render five frames\n", stderr);
+            return 1;
+        }
+        std::puts("smoke: rendered five frames");
     } else app.run();
     app.destroy();
 }
