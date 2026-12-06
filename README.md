@@ -108,3 +108,18 @@ forklaring inntil signering og TestFlight er satt opp.
 Xcode-versjon, simulatorversjon og kildeavhengigheter er eksplisitte. GitHubs
 macOS-image, CMake og Actions-versjonstagger oppdateres av leverandøren;
 bygget er derfor ikke fullt hermetisk. Jobben lagrer verktøyversjonene.
+
+## Avgrenset GUI-forsøk
+
+GUI-et bruker imshells ferdige `github-light`-tema og én innebygd font:
+Lato Regular, 17 punkter (tittel 28). Kontroller er 44 punkter høye, med
+20 punkters yttermarg og 12 punkters avstand. Layouten består fortsatt av
+vanlige ImGui-kall og imshell-knapper; ingen egne widgets eller iOS-varianter.
+Temaet følger foreløpig ikke automatisk systemets mørk/lys-innstilling, og
+skriften følger ikke iOS Dynamic Type.
+
+Fonten ligger uendret i `assets/fonts/` under SIL Open Font License 1.1.
+Bygget bruker imshells eksisterende fontinnbygging; ingen fontnedlasting.
+`Lato-OFL.txt` kopieres ved siden av Linux-binæren og inn i iOS-appbunten.
+Ta med denne filen når Linux-binæren distribueres. Fontlisensen erstatter ikke
+prosjektets MIT-lisens.

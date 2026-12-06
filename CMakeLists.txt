@@ -13,6 +13,7 @@ add_library(coordinates src/coordinates.cpp)
 target_include_directories(coordinates PUBLIC src)
 set(IMSHELL_FILE_DIALOGS OFF CACHE BOOL "" FORCE)
 add_subdirectory(external/imshell EXCLUDE_FROM_ALL)
+imshell_embed_fonts(${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts)
 set(imgui_sources
     ${IMSHELL_IMGUI_DIR}/imgui.cpp
     ${IMSHELL_IMGUI_DIR}/imgui_draw.cpp
@@ -35,6 +36,12 @@ if(IOS)
 else()
     add_executable(pocket_tasks src/main.cpp src/coordinate_ui.cpp ${imgui_sources})
 endif()
+target_sources(pocket_tasks PRIVATE ${EMBEDDED_FONTS_FILE})
+add_custom_command(TARGET pocket_tasks POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/OFL.txt
+        $<TARGET_FILE_DIR:pocket_tasks>/Lato-OFL.txt
+    VERBATIM)
 target_link_libraries(pocket_tasks PRIVATE coordinates imshell::imshell)
 if(BUILD_TESTING AND NOT IOS)
     find_package(GTest 1.12 REQUIRED)
