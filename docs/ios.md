@@ -2,11 +2,16 @@
 
 ## Status
 
-Linux-prototypen fungerer. Repoet ligger på `knutpett/kartklar` (privat).
+Linux-prototypen fungerer. Repoet ligger offentlig på `knutpett/kartklar`.
 Workflowen `.github/workflows/ios.yml` er sperret på privat repo. På offentlig repo
 bygger den en usignert simulatorapp og lagrer
 skjermbilde og logger. Den startes manuelt og krever ingen Apple-konto.
-Første macOS-kjøring gjenstår; det er ikke verifisert at iOS-appen bygger eller starter.
+Usignert iOS-simulatorbygg er verifisert på GitHub macOS 15 / Xcode 26.2.
+Simulatoroppstart, tre tegnede frames og skjermbildefangst er også verifisert på
+iPhone 16 / iOS 26.2. [Grønn CI-kjøring](https://github.com/knutpett/kartklar/actions/runs/47623523360).
+Skjermbildet viste manglende fonttegn for Unicode-primer; tekstformatene bruker
+derfor vanlige apostrofer og anførselstegn. Touch og skjermtastatur er ikke
+interaktivt testet.
 Ingen Apple-ressurser, signering eller TestFlight er etablert.
 
 ## Vurdering av imshell
@@ -84,7 +89,7 @@ opplastingsverktøyene kjøres på macOS.
 
 GitHub CLI er installert. SSH og API-tilgang til repoet er verifisert.
 Token ligger utenfor repoet. Workflowen starter ingen macOS-runner på privat repo.
-Offentlig synlighet krever kontoeiers godkjenning før endring.
+Kontoeier har godkjent offentlig synlighet.
 
 ## Kostnad og arbeidsflyt
 

@@ -27,10 +27,10 @@ std::string formatAngle(double angle, bool latitude, bool seconds) {
     output.imbue(std::locale::classic());
     output << degrees << "° " << std::fixed;
     if (seconds)
-        output << remainder / 60000 << "′ " << std::setprecision(3)
-               << (remainder % 60000) / 1000.0 << "″ ";
+        output << remainder / 60000 << "' " << std::setprecision(3)
+               << (remainder % 60000) / 1000.0 << "\" ";
     else
-        output << std::setprecision(4) << remainder / 10000.0 << "′ ";
+        output << std::setprecision(4) << remainder / 10000.0 << "' ";
     output << direction;
     return output.str();
 }

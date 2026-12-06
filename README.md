@@ -4,7 +4,7 @@ C++20, CMake, Ninja og GoogleTest. Norsk posisjonstekst inn, tre koordinatformat
 
 ```sh
 # Ubuntu: engangsinstallasjon av systemavhengigheter
-sudo apt-get install cmake ninja-build g++ pkg-config libgtk-4-dev libepoxy-dev libgtest-dev just
+sudo apt-get install cmake ninja-build g++ gdb pkg-config libgtk-4-dev libepoxy-dev libgtest-dev just
 just bootstrap
 just build
 just mobile
@@ -40,8 +40,8 @@ Inn: `59,54806° N, 9,81357° Ø`
 | Format | Ut |
 |---|---|
 | Desimalgrader | `59.54806, 9.81357` |
-| Grader og desimalminutter | `59° 32.8836′ N, 9° 48.8142′ E` |
-| Grader, minutter og sekunder | `59° 32′ 53.016″ N, 9° 48′ 48.852″ E` |
+| Grader og desimalminutter | `59° 32.8836' N, 9° 48.8142' E` |
+| Grader, minutter og sekunder | `59° 32' 53.016" N, 9° 48' 48.852" E` |
 
 Innformatene er desimalgrader med himmelretninger (norsk desimalkomma eller
 punktum, Ø/E/W, N/S) eller fortegnede desimalgrader med punktum, adskilt med
@@ -71,7 +71,10 @@ libepoxy 1.5.10, GoogleTest 1.17.0; 8/8 tester grønne. GUI-røyktest på fysisk
 skrivebordsøkt avsluttet med `smoke: rendered frames`. Dette bekrefter oppstart
 og rendering, ikke manuell klikk/paste/scroll eller iPhone-oppførsel.
 
-iOS-oppstarten, pakking, signering og TestFlight er foreløpig ikke testet.
+Usignert iOS-bygg og simulatoroppstart er testet i GitHub Actions på macOS 15 /
+Xcode 26.2, iPhone 16 / iOS 26.2. Skjermbildet er inspisert; det avdekket manglende
+fonttegn for Unicode-primer, så utformatene bruker vanlige apostrofer og anførselstegn.
+Signering, fysisk iPhone og TestFlight er foreløpig ikke testet.
 Se [iOS-plan og engangsoppsett](docs/ios.md).
 
 ## iOS-simulator i CI

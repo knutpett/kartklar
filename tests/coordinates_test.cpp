@@ -10,8 +10,8 @@ TEST(Coordinates, ParsesNorwegianFindMyPosition) {
 TEST(Coordinates, FormatsExampleInThreeWays) {
     const Coordinates position{59.54806, 9.81357};
     EXPECT_EQ(decimalDegrees(position), "59.54806, 9.81357");
-    EXPECT_EQ(degreesMinutes(position), "59° 32.8836′ N, 9° 48.8142′ E");
-    EXPECT_EQ(degreesMinutesSeconds(position), "59° 32′ 53.016″ N, 9° 48′ 48.852″ E");
+    EXPECT_EQ(degreesMinutes(position), "59° 32.8836' N, 9° 48.8142' E");
+    EXPECT_EQ(degreesMinutesSeconds(position), "59° 32' 53.016\" N, 9° 48' 48.852\" E");
 }
 TEST(Coordinates, ParsesSignedDecimalDegrees) {
     const auto position = parseCoordinates(" -33.86880, 151.20930 ");
@@ -24,7 +24,7 @@ TEST(Coordinates, ParsesSouthernAndWesternHemispheres) {
     ASSERT_TRUE(position);
     EXPECT_DOUBLE_EQ(position->latitude, -33.5);
     EXPECT_DOUBLE_EQ(position->longitude, -70.25);
-    EXPECT_EQ(degreesMinutes(*position), "33° 30.0000′ S, 70° 15.0000′ W");
+    EXPECT_EQ(degreesMinutes(*position), "33° 30.0000' S, 70° 15.0000' W");
 }
 TEST(Coordinates, AcceptsLowercaseNorwegianEast) {
     const auto position = parseCoordinates("59,5 n, 9,8 ø");
@@ -49,6 +49,6 @@ TEST(Coordinates, AcceptsWorldBoundaries) {
     EXPECT_DOUBLE_EQ(position->longitude, -180);
 }
 TEST(Coordinates, CarriesRoundedSecondsAndMinutesIntoDegrees) {
-    EXPECT_EQ(degreesMinutesSeconds({12.99999999, 179.99999999}), "13° 0′ 0.000″ N, 180° 0′ 0.000″ E");
-    EXPECT_EQ(degreesMinutes({12.99999999, 179.99999999}), "13° 0.0000′ N, 180° 0.0000′ E");
+    EXPECT_EQ(degreesMinutesSeconds({12.99999999, 179.99999999}), "13° 0' 0.000\" N, 180° 0' 0.000\" E");
+    EXPECT_EQ(degreesMinutes({12.99999999, 179.99999999}), "13° 0.0000' N, 180° 0.0000' E");
 }
