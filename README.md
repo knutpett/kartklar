@@ -1,4 +1,4 @@
-# Koordinater – imshell proof of concept
+# Kartklar – imshell proof of concept
 
 C++20, CMake, Ninja og GoogleTest. Norsk posisjonstekst inn, tre koordinatformater ut.
 
@@ -57,3 +57,35 @@ og rendering, ikke manuell klikk/paste/scroll eller iPhone-oppførsel.
 
 iOS-oppstarten, pakking, signering og TestFlight er foreløpig ikke testet.
 Se [iOS-plan og engangsoppsett](docs/ios.md).
+
+## iOS-simulator i CI
+
+Workflowen `iOS simulator` startes manuelt med `just ios-build`. Den bruker
+macOS 15 / Xcode 26.2, bygger uten signering og starter iPhone 16 / iOS 26.2.
+Etter tre tegnede frames skriver appen et readiness-signal når den er startet
+med `--smoke`. Jobben feiler hvis dette ikke kommer innen 60 sekunder.
+Skjermbildet kontrollerer vi visuelt etter nedlasting; testen verifiserer ikke
+at alle GUI-elementer ser riktige ut eller kan brukes med fingre.
+
+```sh
+just ios-build
+just ios-status
+just ios-logs RUN_ID
+just ios-artifacts RUN_ID
+```
+
+Bildet heter `coordinates.png`. Artefakten inneholder også byggelogg,
+simulatorlogg og verktøy-/enhetsversjoner, med sju dagers oppbevaring.
+Samme operasjoner på macOS: `just bootstrap`, deretter `just ios-simulator`.
+Linux kan starte CI, men kan ikke kjøre Apples simulator lokalt.
+
+Ingen Apple-konto, API-nøkler eller sertifikater trengs for simulatorjobben.
+Jobben har en sperre som hopper over macOS-kjøring på privat repo. Standard
+GitHub-hostede runnere er gratis på offentlig repo. Ingen betalte runnere eller
+tjenester er konfigurert.
+Workflowen starter ikke automatisk ved push. `just ios-deploy` stopper med en
+forklaring inntil signering og TestFlight er satt opp.
+
+Xcode-versjon, simulatorversjon og kildeavhengigheter er eksplisitte. GitHubs
+macOS-image, CMake og Actions-versjonstagger oppdateres av leverandøren;
+bygget er derfor ikke fullt hermetisk. Jobben lagrer verktøyversjonene.

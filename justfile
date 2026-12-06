@@ -22,13 +22,24 @@ check: test
     ./build/pocket_tasks --mobile --smoke
 
 ios-build:
-    gh workflow run ios.yml -f deploy=false
+    gh workflow run ios.yml
 
 ios-deploy:
-    gh workflow run ios.yml -f deploy=true
+    @echo "TestFlight er ikke satt opp. Krever Apple Developer-medlemskap og signering." >&2
+    @exit 1
 
 ios-status:
     gh run list --workflow ios.yml --limit 5
 
 ios-logs run_id:
     gh run view {{quote(run_id)}} --log
+
+# Kjøres på macOS-runner; ingen Apple-konto eller signering.
+ios-build-local:
+    bash scripts/ios-build.sh
+
+ios-simulator: ios-build-local
+    python3 scripts/ios-simulator.py
+
+ios-artifacts run_id:
+    gh run download {{quote(run_id)}} --dir build-ios-artifacts/{{quote(run_id)}}

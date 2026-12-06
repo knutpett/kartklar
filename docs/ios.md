@@ -2,10 +2,12 @@
 
 ## Status
 
-Linux-prototypen fungerer. iOS er fortsatt en uverifisert plattform i dette prosjektet.
-Det er ikke opprettet eksternt Git-repo, skykonto, Apple-ressurser eller betalte tjenester.
-`just ios-*` er foreløpig CLI-innganger til en GitHub-workflow som ennå ikke er etablert.
-De skal ikke tolkes som fungerende deployment.
+Linux-prototypen fungerer. Repoet ligger på `knutpett/kartklar` (privat).
+Workflowen `.github/workflows/ios.yml` er sperret på privat repo. På offentlig repo
+bygger den en usignert simulatorapp og lagrer
+skjermbilde og logger. Den startes manuelt og krever ingen Apple-konto.
+Første macOS-kjøring gjenstår; det er ikke verifisert at iOS-appen bygger eller starter.
+Ingen Apple-ressurser, signering eller TestFlight er etablert.
 
 ## Vurdering av imshell
 
@@ -80,8 +82,9 @@ opplastingsverktøyene kjøres på macOS.
 8. Test norsk paste, æøå/Ø, tastatur, Kopier i alle tre formatene, scrolling,
    bakgrunn/forgrunn, safe area og kart-appens tolkning på fysisk iPhone.
 
-Repoet er opprettet lokalt. `gh` er ikke installert, og ingen remote er satt opp.
-Fjernkjøring og tilgang til eksternt repo er derfor ikke verifisert.
+GitHub CLI er installert. SSH og API-tilgang til repoet er verifisert.
+Token ligger utenfor repoet. Workflowen starter ingen macOS-runner på privat repo.
+Offentlig synlighet krever kontoeiers godkjenning før endring.
 
 ## Kostnad og arbeidsflyt
 
@@ -94,8 +97,9 @@ USD 0,095/minutt. Kontroller pris og sett kostnadsgrense før aktivering.
 Ingen betaling er aktivert av dette prosjektet.
 
 Daglig: rediger/debug i Qt Creator, `just test`, `just mobile`, push valgt commit.
-Når CI er etablert: `just ios-build` for bygg uten publisering, `just ios-deploy`
-for signert opplasting, `just ios-status` og `just ios-logs RUN_ID` for CI-status.
+`just ios-build` starter simulatorworkflowen uten publisering. `just ios-status` og
+`just ios-logs RUN_ID` viser CI-status og logger; `just ios-artifacts RUN_ID` henter
+skjermbildet. `just ios-deploy` er foreløpig sperret med en tydelig feilmelding.
 CI-logger er ikke telefonens runtime-logger. TestFlight gir ikke Linux-debugger
 mot iOS-prosessen; iOS-spesifikke feil krever fjern-macOS/simulator, enhetslogger
 eller krasjrapporter. Behold dSYM sammen med hvert distribuert bygg.

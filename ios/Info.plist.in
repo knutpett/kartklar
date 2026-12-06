@@ -3,12 +3,20 @@
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>pocket_tasks</string>
 <key>CFBundleIdentifier</key><string>${APP_BUNDLE_ID}</string>
-<key>CFBundleName</key><string>Pocket Tasks</string>
+<key>CFBundleName</key><string>Koordinater</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 <key>CFBundleVersion</key><string>${APP_BUILD_NUMBER}</string>
 <key>LSRequiresIPhoneOS</key><true/>
 <key>UILaunchScreen</key><dict/>
+<key>UIApplicationSceneManifest</key><dict>
+<key>UIApplicationSupportsMultipleScenes</key><false/>
+<key>UISceneConfigurations</key><dict>
+<key>UIWindowSceneSessionRoleApplication</key><array><dict>
+<key>UISceneConfigurationName</key><string>Default</string>
+<key>UISceneDelegateClassName</key><string>ImShellSceneDelegate</string>
+</dict></array>
+</dict></dict>
 <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 </dict></plist>

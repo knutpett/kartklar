@@ -6,6 +6,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
     enable_language(OBJCXX)
     set(CMAKE_OBJCXX_STANDARD 20)
+    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
 endif()
 include(CTest)
 add_library(coordinates src/coordinates.cpp)
@@ -20,12 +21,14 @@ set(imgui_sources
 if(IOS)
     add_executable(pocket_tasks MACOSX_BUNDLE src/ios_main.mm src/coordinate_ui.cpp ${imgui_sources})
     set(APP_BUNDLE_ID "dev.example.pockettasks" CACHE STRING "Registered Apple bundle ID")
+    set(APP_BUILD_NUMBER "1" CACHE STRING "iOS build number")
     set_target_properties(pocket_tasks PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/ios/Info.plist.in
         MACOSX_BUNDLE_GUI_IDENTIFIER ${APP_BUNDLE_ID}
         XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER ${APP_BUNDLE_ID}
         XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
         XCODE_ATTRIBUTE_CODE_SIGN_STYLE Automatic
+        XCODE_GENERATE_SCHEME YES
         XCODE_ATTRIBUTE_GENERATE_INFOPLIST_FILE NO)
     target_compile_options(pocket_tasks PRIVATE "$<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>")
 else()

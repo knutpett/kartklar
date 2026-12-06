@@ -1,0 +1,49 @@
+name: iOS simulator
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-simulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    # Standard hosted runners are free for public repositories.
+    if: github.event.repository.private == false
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_26.2.app/Contents/Developer
+      - name: Record toolchain
+        run: |
+          mkdir -p build-ios-simulator/artifacts
+          {
+            sw_vers
+            xcodebuild -version
+            cmake --version
+            xcrun simctl list devices available
+          } | tee build-ios-simulator/artifacts/toolchain.txt
+      - name: Fetch pinned sources
+        run: bash scripts/bootstrap.sh
+      - name: Build unsigned simulator app
+        run: bash scripts/ios-build.sh 2>&1 | tee build-ios-simulator/artifacts/build.log
+      - name: Launch and capture iPhone simulator
+        run: python3 scripts/ios-simulator.py 2>&1 | tee build-ios-simulator/artifacts/simulator.log
+      - name: Upload screenshot and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-${{ github.run_number }}
+          path: build-ios-simulator/artifacts/
+          if-no-files-found: error
+          retention-days: 7
